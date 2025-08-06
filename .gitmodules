@@ -1,0 +1,3 @@
+[submodule "spacy_app"]
+	path = spacy_app
+	url = https://github.com/kiyonekogorira/SPAcy_English_Analyzer.git
