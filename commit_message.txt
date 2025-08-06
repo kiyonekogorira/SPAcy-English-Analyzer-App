@@ -1,1 +1,1 @@
-feat: Re-add spacy_app submodule
+fix: Remove broken submodule configuration
