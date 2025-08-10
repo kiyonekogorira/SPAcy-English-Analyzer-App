@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>英文解析ワークシート（表形式）</title>
+<style>
+  @.venv\Lib\site-packages\spacy\tests\__pycache__\test_factory_imports.cpython-313.pyc url('https://fonts.googleapis.com/css2?family=Noto Sans JP:wght @400;700&display=swap');
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #F8F9FA;
+    color: #4A4A4A;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+    width: 100%; /* bodyの幅を100%に */
+    box-sizing: border-box; /* paddingを幅に含める */
+  }
+  .worksheet-container {
+    max-width: 100%; /* 親要素の幅を最大限に利用 */
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 0; /* paddingを0に */
+    box-sizing: border-box; /* paddingを幅に含める */
+  }
+  h1 {
+    font-size: 2.2rem;
+    color: #34495E;
+    border-bottom: 3px solid #5DADE2;
+    padding-bottom: 10px;
+    margin-bottom: 2rem;
+  }
+  .sample-sentence {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px;
+    background-color: #E6F0F8;
+    border-left: 5px solid #5DADE2;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+  }
+  .analysis-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 1.5rem;
+  }
+  .analysis-table th, .analysis-table td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #E9ECEF;
+  }
+  .analysis-table th {
+    background-color: #004080;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .analysis-table tr:nth-child(even) {
+    background-color: #F8F9FA;
+  }
+  .analysis-table tr:hover {
+    background-color: #E9F2FF;
+  }
+  .analysis-table tr:first-child th:first-child { border-top-left-radius: 8px; }
+  .analysis-table tr:first-child th:last-child { border-top-right-radius: 8px; }
+  .analysis-table tr:last-child td:first-child { border-bottom-left-radius: 8px; }
+  .analysis-table tr:last-child td:last-child { border-bottom-right-radius: 8px; }
+  
+  .verb { color: #D9534F; font-weight: bold; }
+  .noun, .pronoun { color: #5DADE2; font-weight: bold; }
+  .adjadv { color: #82E0AA; font-weight: bold; }
+  .prepconj, .relative { color: #B2BABB; font-weight: bold; }
+  .article { color: #F5DEB3; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="worksheet-container">
+  <h1>英文解析ワークシート（表形式）</h1>
+  <div class="sample-sentence">
+    <span class="prepconj">When</span> <span class="pronoun">I</span> <span class="verb">arrived</span> <span class="prepconj">at</span> <span class="article">the</span> <span class="noun">station</span><span class="comma">,</span> <span class="pronoun">she</span> <span class="verb">was</span> <span class="verb">reading</span> <span class="article">a</span> <span class="noun">book</span> <span class="relative">that</span> <span class="pronoun">I</span> <span class="verb">had</span> <span class="verb">given</span> <span class="pronoun">her</span> <span class="adjadv">last</span> <span class="noun">week</span>. 
+  </div>
+
+  <table class="analysis-table">
+    <thead>
+      <tr>
+        <th class="w-1/4">項目</th>
+        <th class="w-3/4">分析内容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1. 単語レベル（品詞）</td>
+        <td>
+          <span class="prepconj">When</span> (<span class="prepconj">接続詞</span>), <span class="pronoun">I</span> (<span class="noun">代名詞</span>), <span class="verb">arrived</span> (<span class="verb">動詞</span>), <span class="adjadv">last</span> (<span class="adjadv">形容詞</span>), ...
+        </td>
+      </tr>
+      <tr>
+        <td>2. 句・節レベル</td>
+        <td>
+          句: <span class="prepconj">at the station</span>（<span class="prepconj">前置詞句</span>）<br>
+          節: <span class="prepconj">When I arrived at the station</span>（<span class="prepconj">副詞節</span>）<br>
+          主節: <span class="noun">she was reading a book...</span><br>
+          関係節: <span class="relative">that I had given her last week</span>
+        </td>
+      </tr>
+      <tr>
+        <td>3. 文全体の分析</td>
+        <td>
+          文型: <span class="verb">第1文型</span>, <span class="verb">第3文型</span>, <span class="verb">第4文型</span><br>
+          文の構造: <span class="prepconj">複文</span><br>
+          文の機能: <span class="noun">平叙文</span>
+        </td>
+      </tr>
+      <tr>
+        <td>4. 動詞の詳細</td>
+        <td>
+          時制: <span class="verb">過去形</span>, <span class="verb">過去進行形</span>, <span class="verb">過去完了形</span><br>
+          法: <span class="verb">直説法</span>, 態: <span class="verb">能動態</span>
+        </td>
+      </tr>
+      <tr>
+        <td>5. 修飾構造</td>
+        <td>
+          後置修飾: <span class="relative">that I had given her last week</span> が <span class="noun">book</span> を修飾<br>
+          副詞修飾: <span class="prepconj">When I arrived...</span> が <span class="verb">was reading</span> を修飾
+        </td>
+      </tr>
+      <tr>
+        <td>6. 意味的役割</td>
+        <td>
+          主語: <span class="pronoun">she / I</span><br>
+          受け手: <span class="pronoun">her</span><br>
+          時間状況: <span class="prepconj">When I arrived...</span>, <span class="adjadv">last week</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

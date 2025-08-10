@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Streamlit App",
+            "type": "python",
+            "request": "launch",
+            "module": "streamlit", // Streamlitモジュールを実行
+            "args": [
+                "run",
+                "src/spacy_english_analyzer/main.py", // 実行するStreamlitアプリのパス
+                "--server.port", "8501", // 必要に応じてポートを指定
+                "--server.headless", "true" // ブラウザを自動で開かない場合
+            ],
+            "cwd": "${workspaceFolder}", // プロジェクトのルートディレクトリで実行
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}/src" // PYTHONPATHを設定
+            },
+            "justMyCode": true // 自分のコードのみデバッグ対象とする
+        }
+    ]
+}

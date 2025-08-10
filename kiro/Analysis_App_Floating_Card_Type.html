@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>英文解析アプリ（フローティングカード型）</title>
+<style>
+  @.venv\Lib\site-packages\spacy\tests\__pycache__\test_factory_imports.cpython-313.pyc url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght @400;700&display=swap');
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #f6f5f4;
+    color: #4a4a4a;
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .worksheet-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #fafafa;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+  }
+  .worksheet-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .worksheet-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #3e536c;
+    margin-bottom: 0.5rem;
+  }
+  .worksheet-header p {
+    color: #6d7f95;
+  }
+  .sample-sentence {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px;
+    background-color: #eff6ff;
+    border-left: 5px solid #5DADE2;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+  }
+
+  /* フローティングカードのスタイル */
+  .card-analysis {
+    position: relative;
+    min-height: 400px;
+    padding: 20px;
+    background-color: #fdfaf7;
+    border-radius: 8px;
+    border: 1px dashed #e0e0e0;
+  }
+  .card {
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+  }
+  .card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6d7f95;
+    margin-bottom: 5px;
+  }
+  .card-content {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .card-content.verb { color: #D9534F; }
+  .card-content.noun { color: #5DADE2; }
+  .card-content.clause { color: #B2BABB; }
+
+  /* SVG line styles */
+  .line {
+    stroke-width: 2;
+    fill: none;
+    marker-end: url(#arrowhead);
+    opacity: 0.7;
+  }
+  .line-main { stroke: #D9534F; }
+  .line-sub { stroke: #B2BABB; }
+  .arrowhead-main path { fill: #D9534F; }
+  .arrowhead-sub path { fill: #B2BABB; }
+</style>
+</head>
+<body>
+
+<div class="worksheet-container">
+  <header class="worksheet-header">
+    <h1>英文解析アプリ（フローティングカード型）</h1>
+    <p>文の要素をカードとして表示し、それぞれの関係性を把握しましょう。</p>
+  </header>
+
+  <div class="main-content">
+    <div class="mb-6">
+      <h2 class="text-xl font-bold text-gray-800">分析対象の英文</h2>
+      <div class="sample-sentence">
+        When I arrived at the station, she was reading a book that I had given her last week.
+      </div>
+    </div>
+
+    <div class="analysis-section">
+      <h2>文法要素のつながり</h2>
+      <div class="card-analysis" id="card-analysis-container">
+        <!-- カードを配置 -->
+        <div class="card" id="card-subject" style="top: 50px; left: 100px;">
+          <div class="card-label">主語</div>
+          <div class="card-content noun">She</div>
+        </div>
+        <div class="card" id="card-verb" style="top: 50px; left: 350px;">
+          <div class="card-label">動詞</div>
+          <div class="card-content verb">was reading</div>
+        </div>
+        <div class="card" id="card-object" style="top: 50px; left: 600px;">
+          <div class="card-label">目的語</div>
+          <div class="card-content noun">a book</div>
+        </div>
+        <div class="card" id="card-adverb" style="top: 250px; left: 50px; width: 250px;">
+          <div class="card-label">副詞節</div>
+          <div class="card-content clause">When I arrived at the station</div>
+        </div>
+        <div class="card" id="card-relative" style="top: 250px; left: 500px; width: 250px;">
+          <div class="card-label">関係節</div>
+          <div class="card-content clause">that I had given her last week</div>
+        </div>
+
+        <!-- 要素間の関係性を描画するSVG -->
+        <svg id="relationship-svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;">
+          <defs>
+            <marker id="arrowhead-main" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead-main" />
+            </marker>
+            <marker id="arrowhead-sub" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead-sub" />
+            </marker>
+          </defs>
+          <line id="line-subj-verb" class="line line-main" x1="0" y1="0" x2="0" y2="0" marker-end="url(#arrowhead-main)"></line>
+          <line id="line-verb-obj" class="line line-main" x1="0" y1="0" x2="0" y2="0" marker-end="url(#arrowhead-main)"></line>
+          <line id="line-adverb-verb" class="line line-sub" x1="0" y1="0" x2="0" y2="0" marker-end="url(#arrowhead-sub)"></line>
+          <line id="line-relative-obj" class="line line-sub" x1="0" y1="0" x2="0" y2="0" marker-end="url(#arrowhead-sub)"></line>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  window.onload = function() {
+    drawConnections();
+    window.addEventListener('resize', drawConnections);
+  };
+  
+  function drawConnections() {
+    const svg = document.getElementById('relationship-svg');
+    const container = document.getElementById('card-analysis-container');
+    const containerRect = container.getBoundingClientRect();
+    
+    // カード要素を取得
+    const subjCard = document.getElementById('card-subject');
+    const verbCard = document.getElementById('card-verb');
+    const objCard = document.getElementById('card-object');
+    const adbCard = document.getElementById('card-adverb');
+    const relCard = document.getElementById('card-relative');
+    
+    if (!subjCard || !verbCard || !objCard || !adbCard || !relCard) return;
+
+    // 接続を描画する関数
+    function connectCards(fromId, toId, lineId) {
+      const fromCard = document.getElementById(fromId);
+      const toCard = document.getElementById(toId);
+      const line = document.getElementById(lineId);
+
+      if (!fromCard || !toCard || !line) return;
+
+      const fromRect = fromCard.getBoundingClientRect();
+      const toRect = toCard.getBoundingClientRect();
+
+      const startX = fromRect.left + fromRect.width / 2 - containerRect.left;
+      const startY = fromRect.top + fromRect.height / 2 - containerRect.top;
+      const endX = toRect.left + toRect.width / 2 - containerRect.left;
+      const endY = toRect.top + toRect.height / 2 - containerRect.top;
+
+      line.setAttribute('x1', startX);
+      line.setAttribute('y1', startY);
+      line.setAttribute('x2', endX);
+      line.setAttribute('y2', endY);
+    }
+
+    // 線の描画
+    connectCards('card-subject', 'card-verb', 'line-subj-verb');
+    connectCards('card-verb', 'card-object', 'line-verb-obj');
+    connectCards('card-adverb', 'card-verb', 'line-adverb-verb');
+    connectCards('card-relative', 'card-object', 'line-relative-obj');
+  }
+</script>
+
+</body>
+</html>

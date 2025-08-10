@@ -1,0 +1,161 @@
+- pattern_name: "SVOO"
+  type: "Correct"
+  priority: 10
+  elements:
+    - { role: "S", dep: "nsubj" }
+    - { role: "V" }
+    - { role: "O2", dep: "iobj" }
+    - { role: "O1", dep: "dobj" }
+  scoring:
+    base_score: 100
+    element_completeness_weight: 1.5
+
+- pattern_name: "SVOC"
+  type: "Correct"
+  priority: 9
+  elements:
+    - { role: "S", dep: "nsubj" }
+    - { role: "V" }
+    - { role: "O1", dep: "dobj" }
+    - { role: "C", dep: "acomp" } # 簡易的な補語
+  scoring:
+    base_score: 90
+    element_completeness_weight: 1.2
+
+- pattern_name: "SVO"
+  type: "Correct"
+  priority: 8
+  elements:
+    - { role: "S", dep: "nsubj" }
+    - { role: "V" }
+    - { role: "O1", dep: "dobj" }
+  scoring:
+    base_score: 80
+    element_completeness_weight: 1.0
+
+- pattern_name: "SVC"
+  type: "Correct"
+  priority: 7
+  elements:
+    - { role: "S", dep: "nsubj" }
+    - { role: "V" }
+    - { role: "C", dep: "acomp" } # 簡易的な補語
+  scoring:
+    base_score: 70
+    element_completeness_weight: 1.0
+
+- pattern_name: "SV"
+  type: "Correct"
+  priority: 6
+  elements:
+    - { role: "S", dep: "nsubj" }
+    - { role: "V" }
+  scoring:
+    base_score: 60
+    element_completeness_weight: 1.0
+
+- pattern_name: "Passive_Voice"
+  type: "Correct"
+  priority: 5
+  elements:
+    - { role: "S", dep: "nsubjpass" } # 受動態の主語
+    - { role: "V" }
+  scoring:
+    base_score: 50
+    element_completeness_weight: 1.0
+    is_passive_flag: true # FeatureRichClauseのis_passiveフラグをチェック
+
+- pattern_name: "SVA_Error_Mismatch"
+  type: "Error"
+  priority: 100 # エラーは高優先度で検出
+  description: "主語と動詞の数の一致に問題がある可能性があります。"
+  elements:
+    - { role: "S", morph_tag: "NNS" } # 複数形名詞
+    - { role: "V", morph_tag: "VBZ" } # 3人称単数現在形動詞
+  scoring:
+    base_score: 150 # エラー検出のスコアは高めに設定
+
+- pattern_name: "SVA_Error_ThirdPersonSingularS"
+  type: "Error"
+  priority: 110 # 三単現のsの付け忘れは高優先度で検出
+  description: "三単現のsが抜けている可能性があります。"
+  elements:
+    - { role: "S", morph_features: { "Number": "Sing", "Person": "3" } }
+    - { role: "V", morph_features: { "Tense": "Pres" }, morph_tag: ["VB", "VBP"] }
+  scoring:
+    base_score: 160 # エラー検出のスコアは高めに設定
+# --- 時制パターン ---
+
+# --- 時制パターン ---
+- pattern_name: "Tense_Past"
+  type: "Correct"
+  priority: 4
+  elements:
+    - { role: "V", morph_features: { "Tense": "Past" } }
+  scoring:
+    base_score: 40
+
+- pattern_name: "Tense_Present"
+  type: "Correct"
+  priority: 4
+  elements:
+    - { role: "V", morph_features: { "Tense": "Pres" } }
+  scoring:
+    base_score: 40
+
+- pattern_name: "Tense_Future"
+  type: "Correct"
+  priority: 4
+  elements:
+    - { role: "V", morph_features: { "Tense": "Fut" } }
+  scoring:
+    base_score: 40
+
+- pattern_name: "Aspect_Progressive"
+  type: "Correct"
+  priority: 3
+  elements:
+    - { role: "V", morph_features: { "Aspect": "Prog" } }
+  scoring:
+    base_score: 30
+
+- pattern_name: "Aspect_Perfect"
+  type: "Correct"
+  priority: 3
+  elements:
+    - { role: "V", morph_features: { "Aspect": "Perf" } }
+  scoring:
+    base_score: 30
+
+# --- 節タイプを考慮したパターン (例) ---
+- pattern_name: "Adverbial_Clause"
+  type: "Correct"
+  priority: 2
+  elements:
+    - { clause_type: "adverbial" }
+  scoring:
+    base_score: 20
+
+- pattern_name: "Relative_Clause"
+  type: "Correct"
+  priority: 2
+  elements:
+    - { clause_type: "relative" }
+  scoring:
+    base_score: 20
+
+- pattern_name: "Main_Clause"
+  type: "Correct"
+  priority: 2
+  elements:
+    - { clause_type: "main" }
+  scoring:
+    base_score: 20
+
+- pattern_name: "Noun_Clause"
+  type: "Correct"
+  priority: 2 # Same as other clause types
+  elements:
+    - { clause_type: "noun_clause" }
+  scoring:
+    base_score: 20

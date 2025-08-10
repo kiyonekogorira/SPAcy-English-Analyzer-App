@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英文解析ワークシート（新しいボックス型）</title>
+<style>
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #FDF9F3;
+    color: #4A4A4A;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .worksheet-container {
+    max-width: 1400px; /* より広い幅を確保 */
+    margin: 20px auto; /* 上下に20px、左右は自動で中央寄せ */
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .worksheet-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .worksheet-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #34495E;
+    margin-bottom: 0.5rem;
+  }
+  .worksheet-header p {
+    color: #6C757D;
+  }
+  .sample-sentence {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px;
+    background-color: #E6F0F8;
+    border-left: 5px solid #5DADE2;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+  }
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* 広い画面で2列以上になるように調整 */
+    gap: 20px;
+  }
+  .analysis-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  .analysis-card h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #34495E;
+    border-bottom: 2px solid #D1D5DB;
+    padding-bottom: 8px;
+    margin-bottom: 1rem;
+  }
+  .analysis-card pre {
+    background: #f9f9f9;
+    border-left: 5px solid #D9534F;
+    padding: 12px 16px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Noto Sans JP', monospace;
+    border-radius: 4px;
+    margin: 10px 0;
+  }
+  
+  /* 色分けクラス */
+  .verb { color: #D9534F; font-weight: bold; }
+  .noun, .pronoun { color: #5DADE2; font-weight: bold; }
+  .adjadv { color: #82E0AA; font-weight: bold; }
+  .prepconj, .relative { color: #B2BABB; font-weight: bold; }
+  .article { color: #F5DEB3; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="worksheet-container">
+  <header class="worksheet-header">
+    <h1>英文解析ワークシート（新しいボックス型）</h1>
+    <p>各分析項目がカードで整理されています。より広い画面に対応します。</p>
+  </header>
+
+  <div class="main-content">
+    <div class="mb-6">
+      <h2 class="text-xl font-bold text-gray-800">分析対象の英文</h2>
+      <div class="sample-sentence">
+        <!-- DYNAMICALLY POPULATED ORIGINAL TEXT -->
+      </div>
+    </div>
+
+    <div class="analysis-grid">
+      <!-- 1. 単語レベルの分析 -->
+      <div class="analysis-card">
+        <h2>1. 単語レベルの分析（品詞）</h2>
+        <pre id="word_level_analysis_content">
+          <!-- DYNAMICALLY POPULATED WORD LEVEL ANALYSIS -->
+        </pre>
+      </div>
+
+      <!-- 2. 句・節レベルの分析 -->
+      <div class="analysis-card">
+        <h2>2. 句・節レベルの分析</h2>
+        <pre id="phrase_clause_level_analysis_content">
+          <!-- DYNAMICALLY POPULATED PHRASE/CLAUSE LEVEL ANALYSIS -->
+        </pre>
+      </div>
+
+      <!-- 3. 文全体の分析 -->
+      <div class="analysis-card">
+        <h2>3. 文全体の分析</h2>
+        <pre id="sentence_level_analysis_content">
+          <!-- DYNAMICALLY POPULATED SENTENCE LEVEL ANALYSIS -->
+        </pre>
+      </div>
+      
+      <!-- 4. 動詞の詳細 -->
+      <div class="analysis-card">
+        <h2>4. 動詞の詳細</h2>
+        <pre id="verb_details_content">
+          <!-- DYNAMICALLY POPULATED VERB DETAILS -->
+        </pre>
+      </div>
+
+      <!-- 5. 修飾構造 -->
+      <div class="analysis-card">
+        <h2>5. 修飾構造</h2>
+        <pre id="modification_structure_content">
+          <!-- DYNAMICALLY POPULATED MODIFICATION STRUCTURE -->
+        </pre>
+      </div>
+
+      <!-- 6. 意味的役割 -->
+      <div class="analysis-card">
+        <h2>6. 意味的役割</h2>
+        <pre id="semantic_roles_content">
+          <!-- DYNAMICALLY POPULATED SEMANTIC ROLES -->
+        </pre>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

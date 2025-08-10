@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>英文解析アプリ（ツリー構造型）</title>
+<style>
+  @.venv\Lib\site-packages\spacy\tests\__pycache__\test_factory_imports.cpython-313.pyc url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght @400;700&display=swap');
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #f6f5f4;
+    color: #4a4a4a;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+    width: 100%; /* bodyの幅を100%に */
+    box-sizing: border-box; /* paddingを幅に含める */
+  }
+  .worksheet-container {
+    max-width: 100%; /* 親要素の幅を最大限に利用 */
+    margin: 0;
+    background-color: #fafafa;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    padding: 0; /* paddingを0に */
+    box-sizing: border-box; /* paddingを幅に含める */
+  }
+  .worksheet-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .worksheet-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #3e536c;
+    margin-bottom: 0.5rem;
+  }
+  .worksheet-header p {
+    color: #6d7f95;
+  }
+  .sample-sentence {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px;
+    background-color: #eff6ff;
+    border-left: 5px solid #5DADE2;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+  }
+
+  /* ツリー構造のスタイル */
+  .tree-view {
+    padding: 5px;
+    background-color: #fdfaf7;
+    border-radius: 8px;
+  }
+  .tree-node {
+    position: relative;
+    padding-left: 5px;
+  }
+  .tree-node-content {
+    background-color: #eef1f5;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    display: inline-block;
+    border-left: 3px solid #5DADE2;
+  }
+  .tree-node-content.main-clause {
+    border-left: 3px solid #D9534F;
+  }
+  .tree-node-content.subordinate-clause {
+    border-left: 3px solid #B2BABB;
+  }
+  .tree-node-label {
+    font-size: 0.8rem;
+    color: #6d7f95;
+    margin-left: 8px;
+    font-weight: normal;
+  }
+  .tree-branch {
+    position: relative;
+    margin-left: 20px;
+  }
+  .tree-branch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background-color: #b0c4de;
+  }
+  .tree-node-content::before {
+    content: '└─ ';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    color: #b0c4de;
+  }
+  .tree-root > .tree-node-content::before {
+    content: '';
+  }
+</style>
+</head>
+<body>
+
+<div class="worksheet-container">
+  <header class="worksheet-header">
+    <h1>英文解析アプリ（ツリー構造型）</h1>
+    <p>文の構造を、階層的なツリー形式で理解しましょう。</p>
+  </header>
+
+  <div class="main-content">
+    <div class="mb-6">
+      <h2 class="text-xl font-bold text-gray-800">分析対象の英文</h2>
+      <div class="sample-sentence">
+        When I arrived at the station, she was reading a book that I had given her last week.
+      </div>
+    </div>
+
+    <div class="analysis-section">
+      <h2>文の構造ツリー</h2>
+      <div class="tree-view">
+        <div class="tree-node tree-root">
+          <div class="tree-node-content main-clause">
+            She was reading a book
+            <span class="tree-node-label">（主節）</span>
+          </div>
+          <div class="tree-branch">
+            <div class="tree-node">
+              <div class="tree-node-content subordinate-clause">
+                When I arrived at the station
+                <span class="tree-node-label">（副詞節：時）</span>
+              </div>
+            </div>
+            <div class="tree-node">
+              <div class="tree-node-content subordinate-clause">
+                that I had given her last week
+                <span class="tree-node-label">（関係節：bookを修飾）</span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

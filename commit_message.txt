@@ -1,0 +1,13 @@
+feat: src/ ディレクトリ内のコード品質向上とリファクタリング
+
+このコミットでは、`src/spacy_english_analyzer` ディレクトリ全体で
+コード品質の向上とリファクタリングを行いました。
+
+主な変更点:
+- **コードの重複排除**: `output_generator.py` と `analysis_report_generator.py` 間で重複していた分析メソッドを `analysis_report_generator.py` に集約し、`output_generator.py` からはインスタンス経由で呼び出すように変更しました。これにより、モジュールの役割分担が明確になりました。
+- **可読性の向上**:
+    - `text_decomposition.py` では、節の識別とタイプ判定ロジックをヘルパー関数にカプセル化しました。
+    - `feature_extraction.py` では、重複削除と主語・目的語のフィルタリングロジックを簡素化しました。
+    - `pattern_matching.py` では、`_calculate_score` メソッド内の要素チェックロジックをヘルパー関数にリファクタリングしました。
+- **効率性の向上**: `tense_checker.py` の `_find_clause_id_for_token` 関数をより効率的な方法で実装しました。
+- **コード品質ツールの導入**: `ruff` (リンター)、`black` (フォーマッター)、`mypy` (型チェッカー) を開発ワークフローに導入しました。報告されたすべてのリンティング、フォーマット、型チェックの問題を修正し、一貫性のあるコードスタイルと潜在的なバグの削減を実現しました。

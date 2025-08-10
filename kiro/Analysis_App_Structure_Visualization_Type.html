@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>英文解析アプリ（構造可視化デザイン）</title>
+<style>
+  @.venv\Lib\site-packages\spacy\tests\__pycache__\test_factory_imports.cpython-313.pyc url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght @400;700&display=swap');
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #f6f5f4;
+    color: #4a4a4a;
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .worksheet-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #fafafa;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    padding: 30px;
+  }
+  .worksheet-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .worksheet-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #3e536c;
+    margin-bottom: 0.5rem;
+  }
+  .worksheet-header p {
+    color: #6d7f95;
+  }
+  .sample-sentence-container {
+    position: relative;
+    padding: 15px;
+    background-color: #eff6ff;
+    border-left: 5px solid #5DADE2;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+  }
+  .sample-sentence {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .analysis-section {
+    margin-bottom: 2rem;
+  }
+  .analysis-section h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #3e536c;
+    border-bottom: 2px solid #5DADE2;
+    padding-bottom: 8px;
+    margin-bottom: 1rem;
+  }
+  .analysis-section p {
+    font-size: 0.95rem;
+    color: #6d7f95;
+  }
+  .analysis-section pre {
+    background: #fdfaf7;
+    border-left: 5px solid #D9534F;
+    padding: 12px 16px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Noto Sans JP', monospace;
+    border-radius: 4px;
+    margin: 10px 0;
+  }
+  
+  .verb { color: #D9534F; font-weight: bold; }
+  .noun, .pronoun { color: #5DADE2; font-weight: bold; }
+  .adjadv { color: #82E0AA; font-weight: bold; }
+  .prepconj, .relative { color: #B2BABB; font-weight: bold; }
+  .article { color: #F5DEB3; font-weight: bold; }
+  
+  /* 構造を可視化するためのスタイル */
+  .visual-analysis {
+    margin-top: 1.5rem;
+    padding: 20px;
+    background-color: #fdfaf7;
+    border-radius: 8px;
+    position: relative;
+  }
+  .visual-analysis .item {
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin: 5px 0;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+  }
+  .visual-analysis .item-header {
+    font-weight: 600;
+    color: #3e536c;
+    margin-bottom: 5px;
+    display: block;
+  }
+  .visual-analysis .relationship {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* クリックを無効化 */
+  }
+  .visual-analysis .line {
+    stroke-width: 2;
+    stroke: #D9534F; /* 動詞をハイライトする色と同じ */
+    fill: none;
+    marker-end: url(#arrowhead); /* 矢印のマーカー */
+    opacity: 0.7;
+    stroke-dasharray: 5, 5;
+  }
+</style>
+</head>
+<body>
+
+<div class="worksheet-container">
+  <header class="worksheet-header">
+    <h1>英文解析アプリ（構造可視化デザイン）</h1>
+    <p>英文の構造を色分けと矢印で直感的に理解しましょう。</p>
+  </header>
+
+  <div class="main-content">
+    <div class="mb-6">
+      <h2 class="text-xl font-bold text-gray-800">分析対象の英文</h2>
+      <div class="sample-sentence-container">
+        <span class="sample-sentence">
+          <span id="word-when" class="prepconj">When</span> <span id="word-i1" class="pronoun">I</span> <span id="word-arrived" class="verb">arrived</span> <span class="prepconj">at</span> <span class="article">the</span> <span id="word-station" class="noun">station</span><span class="comma">,</span> 
+          <span id="word-she" class="pronoun">she</span> <span id="word-was-reading" class="verb">was reading</span> <span id="word-a-book" class="noun">a book</span> <span id="word-that" class="relative">that</span> <span id="word-i2" class="pronoun">I</span> <span id="word-had-given" class="verb">had given</span> <span id="word-her" class="pronoun">her</span> <span id="word-last-week" class="adjadv">last week</span><span class="comma">.</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 1. 構造のハイライト表示 -->
+    <div class="analysis-section">
+      <h2>ステップ1: 品詞と文法要素のハイライト</h2>
+      <p>英文を色分けすることで、文を構成する要素の役割が一目でわかります。</p>
+      <div class="p-4 bg-[#fdfaf7] border border-gray-200 rounded-lg">
+        <span class="verb">動詞</span>：<span class="noun">名詞・代名詞</span>：<span class="adjadv">形容詞・副詞</span>：<span class="prepconj">前置詞・接続詞・関係詞</span>：<span class="article">冠詞</span>
+      </div>
+    </div>
+
+    <!-- 2. 構造の可視化 -->
+    <div class="analysis-section">
+      <h2>ステップ2: 修飾関係の可視化</h2>
+      <p>どの要素が、どの要素を修飾しているかを矢印で表現します。</p>
+      <div class="visual-analysis" id="visual-analysis-container">
+        <div class="flex items-center justify-between mb-4">
+          <div id="subject" class="item bg-blue-100">She</div>
+          <div id="verb" class="item bg-red-100">was reading</div>
+          <div id="object" class="item bg-blue-100">a book</div>
+        </div>
+        <div class="flex items-center justify-between mb-4">
+          <div id="adverbial-clause" class="item bg-gray-100">When I arrived at the station</div>
+        </div>
+        <div class="flex items-center justify-center">
+          <div id="relative-clause" class="item bg-gray-100">that I had given her last week</div>
+        </div>
+        
+        <svg class="relationship">
+          <defs>
+            <marker id="arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 0 L 10 5 L 0 10 z" />
+            </marker>
+          </defs>
+          <!-- When I arrived at the station -> was reading -->
+          <line id="line1" class="line" x1="0" y1="0" x2="0" y2="0"></line>
+          <!-- a book <- that I had given her last week -->
+          <line id="line2" class="line" x1="0" y1="0" x2="0" y2="0"></line>
+        </svg>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<script>
+  // ページ読み込み後に矢印を描画
+  window.onload = function() {
+    drawLines();
+    window.addEventListener('resize', drawLines);
+  };
+  
+  function drawLines() {
+    // 描画先のSVG要素を取得
+    const svg = document.querySelector('.relationship');
+    svg.innerHTML = `
+      <defs>
+        <marker id="arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" />
+        </marker>
+      </defs>
+    `;
+
+    // 修飾元と修飾先の要素を取得
+    const adbClause = document.getElementById('adverbial-clause');
+    const verb = document.getElementById('verb');
+    const book = document.getElementById('object');
+    const relClause = document.getElementById('relative-clause');
+    
+    if (!adbClause || !verb || !book || !relClause) return;
+
+    const adbClauseRect = adbClause.getBoundingClientRect();
+    const verbRect = verb.getBoundingClientRect();
+    const bookRect = book.getBoundingClientRect();
+    const relClauseRect = relClause.getBoundingClientRect();
+    const containerRect = document.getElementById('visual-analysis-container').getBoundingClientRect();
+
+    // 矢印の描画関数
+    function drawArrow(startRect, endRect, color) {
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('class', 'line');
+        line.style.stroke = color;
+
+        // 始点と終点の座標を計算
+        // 始点: 修飾元要素の中央下
+        const x1 = startRect.left + startRect.width / 2 - containerRect.left;
+        const y1 = startRect.bottom - containerRect.top;
+
+        // 終点: 修飾先要素の中央上
+        const x2 = endRect.left + endRect.width / 2 - containerRect.left;
+        const y2 = endRect.top - containerRect.top;
+
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        line.setAttribute('marker-end', 'url(#arrowhead)');
+        
+        svg.appendChild(line);
+    }
+    
+    // 副詞節 -> 動詞
+    drawArrow(adbClauseRect, verbRect, '#D9534F');
+
+    // 関係節 -> book (bookの右側から矢印を出す)
+    const relRect = relClause.getBoundingClientRect();
+    const bookCenterY = bookRect.top + bookRect.height / 2 - containerRect.top;
+    const relCenterX = relRect.left + relRect.width / 2 - containerRect.left;
+
+    const line3 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line3.setAttribute('class', 'line');
+    line3.style.stroke = '#5DADE2';
+    line3.setAttribute('x1', relCenterX);
+    line3.setAttribute('y1', relRect.top - containerRect.top);
+    line3.setAttribute('x2', bookRect.right - containerRect.left);
+    line3.setAttribute('y2', bookCenterY);
+    line3.setAttribute('marker-end', 'url(#arrowhead)');
+    svg.appendChild(line3);
+  }
+</script>
+
+</body>
+</html>

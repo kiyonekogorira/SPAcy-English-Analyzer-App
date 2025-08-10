@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+<title>英文解析アプリ（解説パネル型）</title>
+<style>
+  @.venv\Lib\site-packages\spacy\tests\__pycache__\test_factory_imports.cpython-313.pyc url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght @400;700&display=swap');
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background-color: #f6f5f4;
+    color: #4a4a4a;
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+    width: 100%; /* bodyの幅を100%に */
+    box-sizing: border-box; /* paddingを幅に含める */
+  }
+  .worksheet-container {
+    max-width: 100%; /* 親要素の幅を最大限に利用 */
+    margin: 0;
+    background-color: #fafafa;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    padding: 0; /* paddingを0に */
+    box-sizing: border-box; /* paddingを幅に含める */
+    display: flex; /* Flexboxで左右に配置 */
+    gap: 10px;
+  }
+  .main-content {
+    flex: 3; /* 左側のコンテンツエリアを広げる */
+    padding-right: 5px;
+  }
+  .explanation-panel {
+    flex: 1; /* 右側の解説パネル */
+    background-color: #fdfaf7;
+    border-left: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 5px;
+    position: sticky;
+    top: 10px;
+    height: fit-content;
+  }
+  .explanation-panel h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #3e536c;
+    border-bottom: 2px solid #5DADE2;
+    padding-bottom: 8px;
+    margin-bottom: 1rem;
+  }
+  .explanation-panel p {
+    font-size: 0.95rem;
+    color: #6d7f95;
+    white-space: pre-wrap;
+  }
+  .worksheet-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .worksheet-header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #3e536c;
+    margin-bottom: 0.5rem;
+  }
+  .worksheet-header p {
+    color: #6d7f95;
+  }
+  .sample-sentence {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px;
+    background-color: #eff6ff;
+    border-left: 5px solid #5DADE2;
+    border-radius: 6px;
+    margin-bottom: 2rem;
+  }
+  .analysis-section h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #3e536c;
+    border-bottom: 2px solid #5DADE2;
+    padding-bottom: 8px;
+    margin-bottom: 1rem;
+  }
+  .card-analysis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  }
+  .card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #6d7f95;
+    margin-bottom: 5px;
+  }
+  .card-content {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .card.main-clause { border-left: 3px solid #D9534F; }
+  .card.subordinate-clause { border-left: 3px solid #B2BABB; }
+  .card.object { border-left: 3px solid #5DADE2; }
+  .verb { color: #D9534F; font-weight: 600; } /* 動詞：サーモンレッド */
+  .noun { color: #5DADE2; font-weight: 600; } /* 名詞・代名詞：ライトブルー */
+  .adjadv { color: #82E0AA; font-weight: 600; } /* 形容詞・副詞：ミントグリーン */
+  .prepconj { color: #B2BABB; font-weight: 600; } /* 前置詞・接続詞：ソフトグレー */
+  .article { color: #F5DEB3; font-weight: 600; } /* 冠詞：ウィート（ベージュ） */
+  .comma { color: #222; }
+  .pronoun { color: #5DADE2; font-weight: 600; } /* 代名詞は名詞と同色 */
+  .relative { color: #B2BABB; font-weight: 600; font-style: italic; } /* 関係詞などは接続詞と同じグレー */
+</style>
+</head>
+<body>
+
+<div class="worksheet-container">
+  <div class="main-content">
+    <header class="worksheet-header">
+      <h1>英文解析アプリ（解説パネル型）</h1>
+      <p>文の要素をクリックして、詳細な解説を読みましょう。</p>
+    </header>
+
+    <div class="mb-6">
+      <h2 class="text-xl font-bold text-gray-800">分析対象の英文</h2>
+      <div class="sample-sentence">
+        <span class="relative">When</span> <span class="pronoun">I</span> <span class="verb">arrived</span> <span class="prepconj">at</span> <span class="article">the</span> <span class="noun">station</span><span class="comma">,</span> 
+        <span class="pronoun">she</span> <span class="verb">was</span> <span class="verb">reading</span> <span class="article">a</span> <span class="noun">book</span> <span class="relative">that</span> <span class="pronoun">I</span> <span class="verb">had</span> <span class="verb">given</span> <span class="pronoun">her</span> <span class="adjadv">last</span> <span class="noun">week</span><span class="comma">.</span>
+      </div>
+    </div>
+
+    <div class="analysis-section">
+      <h2>文法要素</h2>
+      <div class="card-analysis">
+        <div class="card main-clause" onclick="showExplanation('main-clause')">
+          <div class="card-label">主節</div>
+          <div class="card-content">she was reading a book</div>
+        </div>
+        <div class="card subordinate-clause" onclick="showExplanation('adverbial-clause')">
+          <div class="card-label">副詞節</div>
+          <div class="card-content">When I arrived at the station</div>
+        </div>
+        <div class="card object" onclick="showExplanation('relative-clause')">
+          <div class="card-label">目的語を修飾する関係節</div>
+          <div class="card-content">that I had given her last week</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="explanation-panel" id="explanation-panel">
+    <h2>解説パネル</h2>
+    <p id="explanation-text">
+      クリックした文法要素の解説がここに表示されます。
+    </p>
+  </div>
+</div>
+
+<script>
+  function showExplanation(elementId) {
+    const explanations = {
+      'main-clause': `
+        この文の「主節」です。文の中心となる部分で、「彼女は本を読んでいた」という主要な情報を伝えています。文型は「S + V + O」の第3文型です。
+      `,
+      'adverbial-clause': `
+        「When I arrived at the station」は、動詞「was reading」を修飾する「副詞節」です。「いつ本を読んでいたのか」という「時」の情報を補足しています。
+      `,
+      'relative-clause': `
+        「that I had given her last week」は、直前の名詞「a book」を修飾する「関係節」です。「どのような本か」を説明しており、この文では目的語である「a book」をさらに詳しく説明する役割を果たしています。
+      `
+    };
+
+    const explanationText = document.getElementById('explanation-text');
+    const explanationPanel = document.getElementById('explanation-panel');
+    
+    explanationText.innerText = explanations[elementId] || '解説が見つかりません。';
+    explanationPanel.style.display = 'block'; // パネルを表示
+  }
+</script>
+
+</body>
+</html>
